@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<processGroup>
+  <id>7b8c9d0e-f1a2-4b3c-9d4e-5f6a7b8c9d0e</id>
+  <instanceIdentifier>6faef52d-0196-1000-4eda-9b326ccf5c80</instanceIdentifier>
+  <name>Data Warehouse Loading</name>
+  <comments>Combined flow for loading meteo_dw tables</comments>
+  <position x="0.0" y="0.0"/>
+  <processGroup>
+    <id>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</id>
+    <instanceIdentifier>5eaef530-0196-1000-4edd-9b326ccf5c78</instanceIdentifier>
+    <name>Chargement Fait Observations</name>
+    <comments></comments>
+    <position x="-16.0" y="-288.0"/>
+    <processor>
+      <id>104ed7d8-bd54-3149-b588-5c3ac0026698</id>
+      <instanceIdentifier>5eb8fe17-0196-1000-4de8-4e0bfe5c2ada</instanceIdentifier>
+      <name>GetFile</name>
+      <comments></comments>
+      <position x="-400.0" y="208.0"/>
+      <type>org.apache.nifi.processors.standard.GetFile</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Keep Source File</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>Minimum File Age</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Polling Interval</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Input Directory</name>
+        <value>C:\Users\HP\Desktop\csv_files</value>
+      </property>
+      <property>
+        <name>Batch Size</name>
+        <value>10</value>
+      </property>
+      <property>
+        <name>Minimum File Size</name>
+        <value>0 B</value>
+      </property>
+      <property>
+        <name>Ignore Hidden Files</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Recurse Subdirectories</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>File Filter</name>
+        <value>fait_observations\.csv</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>328759d9-14bf-34fj-8ca2-8230c15aecb2</id>
+      <instanceIdentifier>5f09a884-0196-1000-0609-45752c3b9dca</instanceIdentifier>
+      <name>ConvertRecord</name>
+      <comments></comments>
+      <position x="272.0" y="232.0"/>
+      <type>org.apache.nifi.processors.standard.ConvertRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Include Zero Record FlowFiles</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Record Writer</name>
+        <value>60679445-777a-3588-b5cb-a67f9f8ef8f8</value>
+      </property>
+      <property>
+        <name>Record Reader</name>
+        <value>48b2ead5-8dd1-3726-ad5d-a4c3027acba1</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o0</id>
+      <instanceIdentifier>5f73d915-0196-1000-3033-23d49e067faf</instanceIdentifier>
+      <name>LookupRecord</name>
+      <comments>Recherche des IDs des tables de dimension</comments>
+      <position x="0.0" y="352.0"/>
+      <type>org.apache.nifi.processors.standard.LookupRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>lookup-record-service</name>
+        <value>3c4456ef-4896-398b-8f5f-6cf293c0267c</value>
+      </property>
+      <property>
+        <name>Record Reader</name>
+        <value>48b2ead5-8dd1-3726-ad5d-a4c3027acba1</value>
+      </property>
+      <property>
+        <name>Record Writer</name>
+        <value>60679445-777a-3588-b5cb-a67f9f8ef8f8</value>
+      </property>
+      <property>
+        <name>lookup-strategy</name>
+        <value>lookup_by_keys</value>
+      </property>
+      <property>
+        <name>lookup-keys</name>
+        <value>code_station,id_station;id_localisation,id_localisation;date_complete,id_temps;code_mesure,id_type_mesure</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>820db79a-04c7-386d-9571-87c40b5bbea1</id>
+      <instanceIdentifier>5f73d916-0196-1000-3034-23d49e067fb0</instanceIdentifier>
+      <name>PutDatabaseRecord</name>
+      <comments></comments>
+      <position x="-280.0" y="576.0"/>
+      <type>org.apache.nifi.processors.standard.PutDatabaseRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>put-db-record-allow-multiple-statements</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-schema-name</name>
+        <value>meteo_dw</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-column-behavior</name>
+        <value>Fail on Unmatched Columns</value>
+      </property>
+      <property>
+        <name>put-db-record-statement-type</name>
+        <value>INSERT</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-field-behavior</name>
+        <value>Ignore Unmatched Fields</value>
+      </property>
+      <property>
+        <name>put-db-record-max-batch-size</name>
+        <value>1000</value>
+      </property>
+      <property>
+        <name>database-session-autocommit</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>table-schema-cache-size</name>
+        <value>100</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-table-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-translate-field-names</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-dcbp-service</name>
+        <value>3c4456ec-4893-3988-8f5c-6cf293c02679</value>
+      </property>
+      <property>
+        <name>put-db-record-query-timeout</name>
+        <value>0 seconds</value>
+      </property>
+      <property>
+        <name>Column Name Translation Strategy</name>
+        <value>REMOVE_UNDERSCORE</value>
+      </property>
+      <property>
+        <name>rollback-on-failure</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-binary-format</name>
+        <value>UTF-8</value>
+      </property>
+      <property>
+        <name>db-type</name>
+        <value>PostgreSQL</value>
+      </property>
+      <property>
+        <name>put-db-record-table-name</name>
+        <value>fait_observations</value>
+      </property>
+      <property>
+        <name>put-db-record-record-reader</name>
+        <value>48b2ead5-8dd1-3726-ad5d-a4c3027acba1</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>success</autoTerminatedRelationship>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <autoTerminatedRelationship>retry</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <connection>
+      <id>e05f3ddf-28f4-30fj-97ed-417fedcc92b3</id>
+      <instanceIdentifier>5f7553d9-0196-1000-b2b7-5da4853af0f7</instanceIdentifier>
+      <name></name>
+      <sourceId>328759d9-14bf-34fj-8ca2-8230c15aecb2</sourceId>
+      <sourceGroupId>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o0</destinationId>
+      <destinationGroupId>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <connection>
+      <id>97344a11-5c15-39cb-8c90-11c49ead1c16</id>
+      <instanceIdentifier>5f09028d-0196-1000-f065-af8a3cc59498</instanceIdentifier>
+      <name></name>
+      <sourceId>104ed7d8-bd54-3149-b588-5c3ac0026698</sourceId>
+      <sourceGroupId>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>328759d9-14bf-34fj-8ca2-8230c15aecb2</destinationId>
+      <destinationGroupId>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <connection>
+      <id>a1b2c3d5-e5f7-47g9-h9i1-j1k2l3m4n5o1</id>
+      <instanceIdentifier>5f7553da-0196-1000-b2b8-5da4853af0f8</instanceIdentifier>
+      <name></name>
+      <sourceId>a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o0</sourceId>
+      <sourceGroupId>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>820db79a-04c7-386d-9571-87c40b5bbea1</destinationId>
+      <destinationGroupId>8281a32a-ea93-328d-8bda-3d89d2d4f0d4</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <defaultFlowFileExpiration>0 sec</defaultFlowFileExpiration>
+    <defaultBackPressureObjectThreshold>10000</defaultBackPressureObjectThreshold>
+    <defaultBackPressureDataSizeThreshold>1 GB</defaultBackPressureDataSizeThreshold>
+    <scheduledState>ENABLED</scheduledState>
+    <executionEngine>INHERITED</executionEngine>
+    <maxConcurrentTasks>1</maxConcurrentTasks>
+    <statelessFlowTimeout>1 min</statelessFlowTimeout>
+    <flowFileConcurrency>UNBOUNDED</flowFileConcurrency>
+    <flowFileOutboundPolicy>STREAM_WHEN_AVAILABLE</flowFileOutboundPolicy>
+  </processGroup>
+  <processGroup>
+    <id>8281a329-ea93-328d-8bd9-3d89d2d4f0d3</id>
+    <instanceIdentifier>5eaef52f-0196-1000-4edc-9b326ccf5c77</instanceIdentifier>
+    <name>Chargement Dim Type Mesure</name>
+    <comments></comments>
+    <position x="-16.0" y="-144.0"/>
+    <processor>
+      <id>104ed7d7-bd53-3148-b587-5c3ac0026697</id>
+      <instanceIdentifier>5eb8fe16-0196-1000-4de7-4e0bfe5c2ad9</instanceIdentifier>
+      <name>GetFile</name>
+      <comments></comments>
+      <position x="-400.0" y="208.0"/>
+      <type>org.apache.nifi.processors.standard.GetFile</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Keep Source File</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>Minimum File Age</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Polling Interval</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Input Directory</name>
+        <value>C:\Users\HP\Desktop\csv_files</value>
+      </property>
+      <property>
+        <name>Batch Size</name>
+        <value>10</value>
+      </property>
+      <property>
+        <name>Minimum File Size</name>
+        <value>0 B</value>
+      </property>
+      <property>
+        <name>Ignore Hidden Files</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Recurse Subdirectories</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>File Filter</name>
+        <value>dim_type_mesure\.csv</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>328759d8-14be-34fi-8ca1-8230c15aecb1</id>
+      <instanceIdentifier>5f09a883-0196-1000-0608-45752c3b9dc9</instanceIdentifier>
+      <name>ConvertRecord</name>
+      <comments></comments>
+      <position x="272.0" y="232.0"/>
+      <type>org.apache.nifi.processors.standard.ConvertRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Include Zero Record FlowFiles</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Record Writer</name>
+        <value>60679442-7777-3585-b5c8-a67f9f8ef8f5</value>
+      </property>
+      <property>
+        <name>Record Reader</name>
+        <value>48b2ead4-8dd0-3725-ad5c-a4c3027acba0</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>820db799-04c6-386c-9570-87c40b5bbea0</id>
+      <instanceIdentifier>5f73d914-0196-1000-3032-23d49e067fae</instanceIdentifier>
+      <name>PutDatabaseRecord</name>
+      <comments></comments>
+      <position x="-280.0" y="456.0"/>
+      <type>org.apache.nifi.processors.standard.PutDatabaseRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>put-db-record-allow-multiple-statements</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-schema-name</name>
+        <value>meteo_dw</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-column-behavior</name>
+        <value>Fail on Unmatched Columns</value>
+      </property>
+      <property>
+        <name>put-db-record-statement-type</name>
+        <value>INSERT</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-field-behavior</name>
+        <value>Ignore Unmatched Fields</value>
+      </property>
+      <property>
+        <name>put-db-record-max-batch-size</name>
+        <value>1000</value>
+      </property>
+      <property>
+        <name>database-session-autocommit</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>table-schema-cache-size</name>
+        <value>100</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-table-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-translate-field-names</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-dcbp-service</name>
+        <value>3c4456ec-4893-3988-8f5c-6cf293c02679</value>
+      </property>
+      <property>
+        <name>put-db-record-query-timeout</name>
+        <value>0 seconds</value>
+      </property>
+      <property>
+        <name>Column Name Translation Strategy</name>
+        <value>REMOVE_UNDERSCORE</value>
+      </property>
+      <property>
+        <name>rollback-on-failure</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-binary-format</name>
+        <value>UTF-8</value>
+      </property>
+      <property>
+        <name>db-type</name>
+        <value>PostgreSQL</value>
+      </property>
+      <property>
+        <name>put-db-record-table-name</name>
+        <value>dim_type_mesure</value>
+      </property>
+      <property>
+        <name>put-db-record-record-reader</name>
+        <value>48b2ead4-8dd0-3725-ad5c-a4c3027acba0</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>success</autoTerminatedRelationship>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <autoTerminatedRelationship>retry</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <connection>
+      <id>e05f3dde-28f3-30fi-97ec-417fedcc92b2</id>
+      <instanceIdentifier>5f7553d8-0196-1000-b2b6-5da4853af0f6</instanceIdentifier>
+      <name></name>
+      <sourceId>328759d8-14be-34fi-8ca1-8230c15aecb1</sourceId>
+      <sourceGroupId>8281a329-ea93-328d-8bd9-3d89d2d4f0d3</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>820db799-04c6-386c-9570-87c40b5bbea0</destinationId>
+      <destinationGroupId>8281a329-ea93-328d-8bd9-3d89d2d4f0d3</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <connection>
+      <id>97344a10-5c14-39ca-8c8f-11c49ead1c15</id>
+      <instanceIdentifier>5f09028c-0196-1000-f064-af8a3cc59497</instanceIdentifier>
+      <name></name>
+      <sourceId>104ed7d7-bd53-3148-b587-5c3ac0026697</sourceId>
+      <sourceGroupId>8281a329-ea93-328d-8bd9-3d89d2d4f0d3</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>328759d8-14be-34fi-8ca1-8230c15aecb1</destinationId>
+      <destinationGroupId>8281a329-ea93-328d-8bd9-3d89d2d4f0d3</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <defaultFlowFileExpiration>0 sec</defaultFlowFileExpiration>
+    <defaultBackPressureObjectThreshold>10000</defaultBackPressureObjectThreshold>
+    <defaultBackPressureDataSizeThreshold>1 GB</defaultBackPressureDataSizeThreshold>
+    <scheduledState>ENABLED</scheduledState>
+    <executionEngine>INHERITED</executionEngine>
+    <maxConcurrentTasks>1</maxConcurrentTasks>
+    <statelessFlowTimeout>1 min</statelessFlowTimeout>
+    <flowFileConcurrency>UNBOUNDED</flowFileConcurrency>
+    <flowFileOutboundPolicy>STREAM_WHEN_AVAILABLE</flowFileOutboundPolicy>
+  </processGroup>
+  <processGroup>
+    <id>8281a328-ea93-328d-8bd8-3d89d2d4f0d2</id>
+    <instanceIdentifier>5eaef52e-0196-1000-4edb-9b326ccf5c76</instanceIdentifier>
+    <name>Chargement Dim Temps</name>
+    <comments></comments>
+    <position x="-16.0" y="0.0"/>
+    <processor>
+      <id>104ed7d6-bd52-3147-b586-5c3ac0026696</id>
+      <instanceIdentifier>5eb8fe15-0196-1000-4de6-4e0bfe5c2ad8</instanceIdentifier>
+      <name>GetFile</name>
+      <comments></comments>
+      <position x="-400.0" y="208.0"/>
+      <type>org.apache.nifi.processors.standard.GetFile</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Keep Source File</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>Minimum File Age</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Polling Interval</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Input Directory</name>
+        <value>C:\Users\HP\Desktop\csv_files</value>
+      </property>
+      <property>
+        <name>Batch Size</name>
+        <value>10</value>
+      </property>
+      <property>
+        <name>Minimum File Size</name>
+        <value>0 B</value>
+      </property>
+      <property>
+        <name>Ignore Hidden Files</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Recurse Subdirectories</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>File Filter</name>
+        <value>dim_temps\.csv</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>328759d7-14bd-34fh-8ca0-8230c15aecb0</id>
+      <instanceIdentifier>5f09a882-0196-1000-0607-45752c3b9dc8</instanceIdentifier>
+      <name>ConvertRecord</name>
+      <comments></comments>
+      <position x="272.0" y="232.0"/>
+      <type>org.apache.nifi.processors.standard.ConvertRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Include Zero Record FlowFiles</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Record Writer</name>
+        <value>60679442-7777-3585-b5c8-a67f9f8ef8f5</value>
+      </property>
+      <property>
+        <name>Record Reader</name>
+        <value>48b2ead3-8dcf-3724-ad5b-a4c3027acb9f</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>820db798-04c5-386b-956f-87c40b5bbe9f</id>
+      <instanceIdentifier>5f73d913-0196-1000-3031-23d49e067fad</instanceIdentifier>
+      <name>PutDatabaseRecord</name>
+      <comments></comments>
+      <position x="456.0"/>
+      <type>org.apache.nifi.processors.standard.PutDatabaseRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>put-db-record-allow-multiple-statements</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-schema-name</name>
+        <value>meteo_dw</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-column-behavior</name>
+        <value>Fail on Unmatched Columns</value>
+      </property>
+      <property>
+        <name>put-db-record-statement-type</name>
+        <value>INSERT</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-field-behavior</name>
+        <value>Ignore Unmatched Fields</value>
+      </property>
+      <property>
+        <name>put-db-record-max-batch-size</name>
+        <value>1000</value>
+      </property>
+      <property>
+        <name>database-session-autocommit</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>table-schema-cache-size</name>
+        <value>100</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-table-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-translate-field-names</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-dcbp-service</name>
+        <value>3c4456ec-4893-3988-8f5c-6cf293c02679</value>
+      </property>
+      <property>
+        <name>put-db-record-query-timeout</name>
+        <value>0 seconds</value>
+      </property>
+      <property>
+        <name>Column Name Translation Strategy</name>
+        <value>REMOVE_UNDERSCORE</value>
+      </property>
+      <property>
+        <name>rollback-on-failure</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-binary-format</name>
+        <value>UTF-8</value>
+      </property>
+      <property>
+        <name>db-type</name>
+        <value>PostgreSQL</value>
+      </property>
+      <property>
+        <name>put-db-record-table-name</name>
+        <value>dim_temps</value>
+      </property>
+      <property>
+        <name>put-db-record-record-reader</name>
+        <value>48b2ead3-8dcf-3724-ad5b-a4c3027acb9f</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>0</concurrentlySchedulableTaskCount>
+      <autoTerminatedRelationship>success</autoTerminatedRelationship>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <autoTerminatedRelationship>retry</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>3</retryCount>
+    </processor>
+    <connection>
+      <id>e05f3ddd-28f2-30fh-97eb-417fedcc92b1</id>
+      <instanceIdentifier>5f7553d7-0196-1000-b2b5-5da4853af0f5</instanceIdentifier>
+      <name></name>
+      <sourceId>328759d7-14bd-34fh-8ca0-8230c15aecb0</sourceId>
+      <sourceGroupId>8281a328-ea93-328d-8bd8-3d89d2d4f0d2</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>820db798-04c5-386b-956f-87c40b5bbe9f</destinationId>
+      <destinationGroupId>8281a328-ea93-328d-8bd8-3d89d2d4f0d2</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <connection>
+      <id>97344a0f-5c13-39c9-8c8e-11c49ead1c14</id>
+      <instanceIdentifier>5f09028b-0196-1000-f063-af8a3cc59496</instanceIdentifier>
+      <name></name>
+      <sourceId>104ed7d6-bd52-3147-b586-5c3ac0026696</sourceId>
+      <sourceGroupId>8281a328-ea93-328d-8bd8-3d89d2d4f0d2</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>328759d7-14bd-34fh-8ca0-8230c15aecb0</destinationId>
+      <destinationGroupId>8281a328-ea93-328d-8bd8-3d89d2d4f0d2</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+      <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+      <loadBalanceCompression>DO_NOT_COMPRESS</loadBalanceCompression>
+    </connection>
+    <defaultFlowFileExpiration>0 sec</defaultFlowFileExpiration>
+    <defaultBackPressureObjectThreshold>10000</defaultBackPressureObjectThreshold>
+    <defaultBackpressureDataSizeThreshold>1 GB</defaultBackpressureDataSizeThreshold>
+    <scheduledState>ENABLED</scheduledState>
+    <executionEngine>INHERITED</executionEngine>
+    <maxConcurrentTasks>1</maxConcurrentTasks>
+    <statelessFlowTimeout>1 min</statelessFlowTimeout>
+    <flowFileConcurrency>UNBOUNDED</flowFileConcurrency>
+    <flowFileOutboundPolicy>STREAM_WHEN_AVAILABLE</flowFileOutboundPolicy>
+  </processGroup>
+  <processGroup>
+    <id>8281a327-ea93-328d-8bd7-3d89d2d4f0d1</id>
+    <instanceIdentifier>5eaef52d-0196-1000-4eda-9b326ccf5c75</instanceIdentifier>
+    <name>Chargement Dim Localisation</name>
+    <comments></comments>
+    <position x="144.0" y="-16.0"/>
+    <processor>
+      <id>104ed7d5-bd51-3146-b585-5c3ac0026695</id>
+      <instanceIdentifier>5eb8fe14-0196-1000-4de5-4e0bfe5c2ad7</instanceIdentifier>
+      <name>Processor</name>
+      <comments></comments>
+      <position x="208.0" y="-400.0"/>
+      <type>org.apache.nifi.processors.standard.GetFile</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Keep Source File</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>Minimum File Age</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Polling Interval</name>
+        <value>0 sec</value>
+      </property>
+      <property>
+        <name>Input Directory</name>
+        <value>C:\Users\HP\Desktop\csv_files</value>
+      </property>
+      <property>
+        <name>Batch Size</name>
+        <value>10}</value>
+      </property>
+      <property>
+        <name>Minimum File Size</name>
+        <value>0 B</value>
+      </property>
+      <property>
+        <name>Ignore Hidden Files</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Recurse Subdirectories</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>File Filter</name>
+        <value>dim_localisation\.csv</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>0</concurrentlySchedulableTaskCount>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>328759d6-14bc-34fg-8c9f-8230c15aecaf</id>
+      <instanceIdentifier>5f09a881-0196-1000-0606-45752c3b9dc7</instanceIdentifier>
+      <name>Processor</name>
+      <comments></comments>
+      <position x="232.0" y="272.0"/>
+      <type>org.apache.nifi.processors.standard.ConvertRecord</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>Include Zero Record FlowFiles</name>
+        <value>true</value>
+      </property>
+      <property>
+        <name>Record Writer</name>
+        <value>60679442-7777-3585-b5c8-a67f9f8ef8f5</value>
+      </property>
+      <property>
+        <name>Record Reader</name>
+        <value>48b2ead2-8dce-3723-ad5a-a4c3027acb9e</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>30 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>WARN</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>0</consequentlySchedulableTaskCount>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>10</retryCount>
+      <backoffMechanism>PENALIZE_FLOWFILE</backoffMechanism>
+      <maxBackoffPeriod>10 mins</maxBackoffPeriod>
+    </processor>
+    <processor>
+      <id>820db797-04c4-386a-956e-87cb</id>
+      <instanceIdentifier>5f73d912-0196-1000-3030-23d49e067fac</instanceIdentifier>
+      <name>Processing</name>
+      <comments></comments>
+      <position x="436.0" y="-280.0"/>
+      <type>Processor</type>
+      <bundle>
+        <group>org.apache.nifi</group>
+        <artifact>nifi-standard-nar</artifact>
+        <version>2.3.0</version>
+      </bundle>
+      <property>
+        <name>put-db-record-allow-multiple-statements</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-schema-name</name>
+        <value>meteo_dw</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-column-behavior</name>
+        <value>Fail on Unmatched Columns</value>
+      </property>
+      <property>
+        <name>put-db-record-statement-type</name>
+        <value>INSERT</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-unmatched-field-behavior</name>
+        <value>Ignore Unmatched Fields</value>
+      </property>
+      <property>
+        <name>put-db-record-max-batch-size</name>
+        <value>400</value>
+      </property>
+      <property>
+        <name>database-session-autocommit</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>table-schema-cache-size</name>
+        <value>100</value>
+      </property>
+      <property>
+        <name>put-db-record-quoted-table-identifiers</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-translate-field-names</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-dcbp-service</name>
+        <value>3c4456ec-4893-3988-9f5c-6cf293c02679</value>
+      </property>
+      <property>
+        <name>put-db-record-query-timeout</name>
+        <value>0 seconds</value>
+      </property>
+      <property>
+        <name>Column Name Translation Strategy</name>
+        <value>REMOVE</value>
+      </property>
+      <property>
+        <name>rollback-on-failure</name>
+        <value>false</value>
+      </property>
+      <property>
+        <name>put-db-record-binary-format</name>
+        <value>UTF-8</value>
+      </property>
+      <property>
+        <name>db-type</name>
+        <value>PostgreSQL</value>
+      </property>
+      <property>
+        <name>put-db-record-table-name</name>
+        <value>dim_localisation</value>
+      </property>
+      <property>
+        <name>put-db-record-record-reader</name>
+        <value>48b2ead2-8dce-3723-ad5a-a4c3027acb9e</value>
+      </property>
+      <schedulingPeriod>0 sec</schedulingPeriod>
+      <schedulingStrategy>TIMER</schedulingStrategy>
+      <executionNode>ALL</executionNode>
+      <penaltyDuration>0 sec</penaltyDuration>
+      <yieldDuration>1 sec</yieldDuration>
+      <bulletinLevel>0</bulletinLevel>
+      <runDurationMillis>0</runDurationMillis>
+      <concurrentlySchedulableTaskCount>0</consequentlySchedulableTaskCount>
+      <autoTerminatedRelationship>success</autoTerminatedRelationship>
+      <autoTerminatedRelationship>failure</autoTerminatedRelationship>
+      <scheduledState>ENABLED</scheduledState>
+      <retryCount>0</retryCount>
+    </processor>
+    <connection>
+      <id>e05f3-e-fg-0</id>
+      <instanceIdentifier>5f7553d6-0196-1000-0000-5da485af0f4</instanceIdentifier>
+      <name></name>
+      <sourceId>328759d6-14bc-fg-8c9f-8230c15aecaf</sourceId>
+      <sourceGroupId>8281a327-ea93-328d-8bd7</sourceGroupId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>820db797-04c4-386a-956e</destinationId>
+      <destinationGroupId>8281a327-ea93-328d</destinationGroupId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>success</relationship>
+      <backPressureObjectThreshold>0</backPressureObjectThreshold>
+      <backPressureDataSizeThreshold>0</backPressureDataSizeThreshold>
+      <flowFileExpiration>0 sec</flowFileExpiration>
+    </connection>
+    <connection>
+      <id>97344a0e-5-39-13</c</id>
+      <instanceIdentifier>5f09028a-</instanceIdentifier>
+      <name></name>
+      <sourceId>104ed7d5-e-3146-b585-5c3ac002669</sourceId>
+      <sourceType>PROCESSOR</sourceType>
+      <destinationId>328759d6-14bc-34fg-8c9f</destinationId>
+      <destinationType>PROCESSOR</destinationType>
+      <relationship>default</relationship>
+    </connection>
+  </processGroup>
+</processGroup>
